@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>User Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.css" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+<body class="bg-base-200 transition-all duration-300">
+
+<!-- NAVBAR -->
+<div class="navbar bg-base-100 shadow-md px-10">
+  <div class="flex-1">
+    <a class="text-xl font-bold tracking-wide">Bais Online Job</a>
+  </div>
+  <div class="flex-none gap-4 flex items-center">
+    <input type="text" placeholder="Search for Job"
+      class="input input-bordered input-sm rounded-full w-52" />
+    <span class="font-semibold">My Account</span>
+  </div>
+</div>
+
+<!-- PROFILE HEADER -->
+<div class="bg-primary text-primary-content text-center py-12">
+  <h2 id="name" class="text-2xl font-bold">Loading...</h2>
+  <p id="title" class="opacity-90"></p>
+</div>
+
+<!-- PROFILE IMAGE -->
+<div class="flex justify-center -mt-12">
+  <div class="avatar">
+    <div class="w-32 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
+      <img id="profileImage" src="" alt="Profile Image" />
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="max-w-4xl mx-auto mt-6 space-y-6">
+
+  <!-- PROFILE INFO CARD -->
+  <div class="card bg-base-100 shadow-xl p-6">
+    <h3 class="text-lg font-bold mb-2">Skills</h3>
+    <div id="skills" class="flex flex-wrap gap-2 mb-4"></div>
+
+    <h3 class="text-lg font-bold">Education</h3>
+    <p id="education" class="mb-4"></p>
+
+    <div class="flex gap-3">
+      <button class="btn btn-success btn-sm" onclick="editProfile()">Edit Profile</button>
+      <button class="btn btn-warning btn-sm" onclick="verifyAccount()">Verification</button>
+    </div>
+  </div>
+
+  <!-- DESCRIPTION CARD -->
+  <div class="card bg-base-100 shadow-xl p-6">
+    <h3 class="text-lg font-bold mb-2">Profile Description</h3>
+    <p id="description"></p>
+  </div>
+
+  <!-- REVIEWS CARD -->
+  <div class="card bg-base-100 shadow-xl p-6">
+    <h3 class="text-lg font-bold mb-2">Employer Reviews</h3>
+    <p><strong>Weshop</strong> - Cashier</p>
+    <div class="rating rating-md">
+      <input type="radio" name="rating" class="mask mask-star-2 bg-yellow-400" checked />
+      <input type="radio" name="rating" class="mask mask-star-2 bg-yellow-400" checked />
+      <input type="radio" name="rating" class="mask mask-star-2 bg-yellow-400" checked />
+      <input type="radio" name="rating" class="mask mask-star-2 bg-yellow-400" checked />
+      <input type="radio" name="rating" class="mask mask-star-2 bg-yellow-400" checked />
+    </div>
+  </div>
+
+</div>
+
+<script>
+
+const user = {
+    name: "testing",
+    title: "testing",
+    image: "testing",
+    skills: ["testing"],
+    education: "testing",
+    description: "testing"
+};
+
+// Render User Data
+document.getElementById("name").textContent = user.name;
+document.getElementById("title").textContent = user.title;
+document.getElementById("profileImage").src =
+    user.image || "https://via.placeholder.com/150";
+document.getElementById("education").textContent = user.education;
+document.getElementById("description").textContent = user.description;
+
+// Render Skills
+const skillsContainer = document.getElementById("skills");
+skillsContainer.innerHTML = "";
+user.skills.forEach(skill => {
+    let badge = document.createElement("div");
+    badge.className = "badge badge-outline";
+    badge.textContent = skill;
+    skillsContainer.appendChild(badge);
+});
+
+// Buttons
+function editProfile() {
+    alert("Redirecting to Edit Profile Page...");
+}
+
+function verifyAccount() {
+    alert("Redirecting to Verification Page...");
+}
+
+</script>
+
+</body>
+</html>
